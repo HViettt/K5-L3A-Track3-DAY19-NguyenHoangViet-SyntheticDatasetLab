@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "stopped_on_error",
+  "policy": "gemini_json_action_v1",
+  "runtime": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite",
+    "key_env": "GEMINI_API_KEY",
+    "free_tier_model_allowlisted": true,
+    "api_key_present": true
+  },
+  "config": {
+    "task_seeds": [
+      0,
+      0
+    ],
+    "attempts_per_task": 2,
+    "max_steps": 24,
+    "temperature": 0.2,
+    "max_requests": 48,
+    "worst_case_requests": 48,
+    "min_interval_seconds": 6.0,
+    "seed_note": "Provider seed is recorded where supported; outputs may vary by provider/runtime."
+  },
+  "tasks": [
+    {
+      "task_id": "grid-0000",
+      "seed": 0,
+      "width": 7,
+      "height": 7,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ],
+      "walls": [
+        [
+          6,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "max_steps": 24,
+      "optimal_steps": 12
+    }
+  ],
+  "runs": [],
+  "accepted": [],
+  "rejected": [],
+  "errors": [
+    {
+      "task_id": "grid-0000",
+      "task_seed": 0,
+      "rollout_seed": 0,
+      "error": "ProviderHTTPError: HTTP 400; stopped without retry",
+      "api_requests": 1,
+      "latency_ms": 361.94
+    }
+  ],
+  "metrics": {
+    "planned": 2,
+    "worst_case_requests": 48,
+    "generated": 0,
+    "valid": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "runtime_errors": 1,
+    "api_requests": 1,
+    "max_requests": 48,
+    "global_api_requests": 1,
+    "global_request_cap": 48,
+    "min_interval_seconds": 6.0,
+    "mean_latency_ms": 361.94,
+    "median_latency_ms": 361.94,
+    "max_latency_ms": 361.94,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "max_input_tokens_per_60s": 0,
+    "pass_rate": null,
+    "rejection_reasons": {}
+  }
+}

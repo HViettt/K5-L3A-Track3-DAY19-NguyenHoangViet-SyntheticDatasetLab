@@ -1,0 +1,94 @@
+{
+  "checkpoint_version": 1,
+  "updated_utc": "2026-12-03",
+  "model": "gemini-3.5-flash-lite",
+  "policy": "gemini_json_action_v1",
+  "verifier_changed": false,
+  "simulator_baseline_changed": false,
+  "historical_artifact_preserved": true,
+  "v1_expansion_artifact": {
+    "path": "gemini_v1_expansion.json",
+    "sha256": "f72c00efee8ccd55de7300bce7a77579c4bf19ad352bcf2b109aa413a6d03bfa",
+    "status": "stopped_on_error",
+    "task_seeds": [1, 4],
+    "attempts_per_task": 2,
+    "temperature": 0.2,
+    "api_requests": 7,
+    "generated_rollouts": 1,
+    "completed_rollouts": 0,
+    "partial_rollouts": 1,
+    "provider_failures": 1,
+    "policy_failures": 0,
+    "matched_completed_acceptance_rate": null,
+    "partial_rollout": {
+      "task_seed": 1,
+      "rollout_seed": 65536,
+      "actions": ["D", "R", "D", "R", "D", "R"],
+      "verifier": {
+        "passed": false,
+        "reason": "goal_not_reached",
+        "reward": 0.0,
+        "steps": 6
+      },
+      "provider_error": "HTTP 503 UNAVAILABLE: high demand; no retry"
+    },
+    "interpretation": "Verifier label/reward are retained for the observed action prefix. The rollout is classified as provider_failure and excluded from completed policy acceptance/failure rates."
+  },
+  "v1_retry1_artifact": {
+    "path": "gemini_v1_expansion_retry1.json",
+    "sha256": "942f157e400a4d5f3db438592d4dbd11a1e922c185b6d7f6f64858e11e8830c6",
+    "status": "request_limit_reached",
+    "task_seeds": [1, 4],
+    "attempts_per_task": 2,
+    "temperature": 0.2,
+    "api_requests": 101,
+    "generated_rollouts": 6,
+    "completed_rollouts": 5,
+    "partial_rollouts": 1,
+    "provider_failures": 0,
+    "budget_truncated_rollouts": 1,
+    "policy_failures": 5,
+    "accepted": 0,
+    "matched_completed_acceptance_rate": 0.0,
+    "policy_rejection_reasons": {
+      "goal_not_reached": 3,
+      "out_of_bounds": 2
+    },
+    "budget_truncated_verifier_reason": "goal_not_reached",
+    "budget_truncated_verifier_reward": 0.0,
+    "interpretation": "Five completed verifier FAILs are policy failures. The sixth run was truncated by the local request cap, so its verifier FAIL is not included in policy failure or matched completed acceptance counts."
+  },
+  "request_budget": {
+    "session_cap": 240,
+    "already_used": 132,
+    "used_breakdown": {
+      "smoke_success": 22,
+      "prior_http_400": 2,
+      "v1_expansion_http_503": 7,
+      "v1_retry1": 101
+    },
+    "v1_retry_cap": 101,
+    "v1_retry_used": 101,
+    "v2_status": "NOT RUN - user stopped live experiment",
+    "remaining_unspent": 108,
+    "min_interval_seconds": 6
+  },
+  "retry_plan": {
+    "output": "gemini_v1_expansion_retry1.json",
+    "task_seeds": [1, 4],
+    "attempts_per_task": 2,
+    "same_model_temperature_and_verifier": true,
+    "automatic_retry": false,
+    "partial_rollouts_retained": true,
+    "status": "completed as a request-capped run"
+  },
+  "future_work": ["Policy V2 prompt comparison; not implemented or run"],
+  "final_replay_audit": {
+    "replayed_serialized_records": 649,
+    "identical_simulator_artifacts": ["trajectories.json", "simulator_trajectories.json"],
+    "rollout_records_after_duplicate_artifact_deduplication": 329,
+    "unique_task_map_action_signatures": 319,
+    "all_replays_match_verifier": true
+  },
+  "simulator_baseline_sha256": "069ee9748b464abf0b76f2c854f171d34e58c8ac9af68f2bdef509a0095c1ec7"
+}

@@ -1,0 +1,1468 @@
+{
+  "schema_version": 1,
+  "status": "stopped_on_error",
+  "policy": "gemini_json_action_v1",
+  "runtime": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite",
+    "key_env": "GEMINI_API_KEY",
+    "free_tier_model_allowlisted": true,
+    "api_key_present": true
+  },
+  "config": {
+    "task_seeds": [
+      1,
+      4
+    ],
+    "attempts_per_task": 2,
+    "max_steps": 24,
+    "temperature": 0.2,
+    "max_requests": 108,
+    "worst_case_requests": 192,
+    "min_interval_seconds": 6,
+    "seed_note": "Provider seed is recorded where supported; outputs may vary by provider/runtime."
+  },
+  "tasks": [
+    {
+      "task_id": "grid-0001",
+      "seed": 1,
+      "width": 7,
+      "height": 7,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "max_steps": 24,
+      "optimal_steps": 12
+    },
+    {
+      "task_id": "grid-0002",
+      "seed": 2,
+      "width": 7,
+      "height": 7,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ],
+      "walls": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "max_steps": 24,
+      "optimal_steps": 12
+    },
+    {
+      "task_id": "grid-0003",
+      "seed": 3,
+      "width": 7,
+      "height": 7,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ],
+      "walls": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "max_steps": 24,
+      "optimal_steps": 12
+    },
+    {
+      "task_id": "grid-0004",
+      "seed": 4,
+      "width": 7,
+      "height": 7,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "max_steps": 24,
+      "optimal_steps": 12
+    }
+  ],
+  "runs": [
+    {
+      "task_id": "grid-0001",
+      "task_seed": 1,
+      "rollout_seed": 65536,
+      "model": "gemini-3.5-flash-lite",
+      "actions": [
+        "D",
+        "R",
+        "D",
+        "R",
+        "D",
+        "R"
+      ],
+      "observations": [
+        {
+          "observation": {
+            "position": [
+              0,
+              0
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D"
+            ],
+            "step": 0,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\": \"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 538.21,
+          "throttle_wait_ms": 0.0,
+          "usage_tokens": {
+            "input_tokens": 141,
+            "output_tokens": 6,
+            "total_tokens": 147
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              0,
+              1
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "R"
+            ],
+            "step": 1,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 586.62,
+          "throttle_wait_ms": 5453.0,
+          "usage_tokens": {
+            "input_tokens": 143,
+            "output_tokens": 5,
+            "total_tokens": 148
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              1,
+              1
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D",
+              "L"
+            ],
+            "step": 2,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\": \"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 1188.35,
+          "throttle_wait_ms": 5422.0,
+          "usage_tokens": {
+            "input_tokens": 143,
+            "output_tokens": 6,
+            "total_tokens": 149
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              1,
+              2
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "R"
+            ],
+            "step": 3,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 522.27,
+          "throttle_wait_ms": 4813.0,
+          "usage_tokens": {
+            "input_tokens": 145,
+            "output_tokens": 5,
+            "total_tokens": 150
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              2,
+              2
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D",
+              "L",
+              "R"
+            ],
+            "step": 4,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 464.38,
+          "throttle_wait_ms": 5485.0,
+          "usage_tokens": {
+            "input_tokens": 145,
+            "output_tokens": 5,
+            "total_tokens": 150
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              2,
+              3
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "L",
+              "R"
+            ],
+            "step": 5,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 605.01,
+          "throttle_wait_ms": 5532.0,
+          "usage_tokens": {
+            "input_tokens": 147,
+            "output_tokens": 5,
+            "total_tokens": 152
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              3,
+              3
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "L"
+            ],
+            "step": 6,
+            "max_steps": 24
+          },
+          "request_error": "ProviderHTTPError: HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; stopped without retry",
+          "latency_ms": 441.31,
+          "throttle_wait_ms": 5391.0
+        }
+      ],
+      "format_valid": true,
+      "generated": true,
+      "api_requests": 7,
+      "latency_ms": [
+        538.21,
+        586.62,
+        1188.35,
+        522.27,
+        464.38,
+        605.01,
+        441.31
+      ],
+      "execution_error": "ProviderHTTPError: HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; stopped without retry",
+      "verdict": "FAIL",
+      "passed": false,
+      "reward": 0.0,
+      "rejection_reason": "goal_not_reached",
+      "steps": 6
+    }
+  ],
+  "accepted": [],
+  "rejected": [
+    {
+      "task_id": "grid-0001",
+      "task_seed": 1,
+      "rollout_seed": 65536,
+      "model": "gemini-3.5-flash-lite",
+      "actions": [
+        "D",
+        "R",
+        "D",
+        "R",
+        "D",
+        "R"
+      ],
+      "observations": [
+        {
+          "observation": {
+            "position": [
+              0,
+              0
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D"
+            ],
+            "step": 0,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\": \"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 538.21,
+          "throttle_wait_ms": 0.0,
+          "usage_tokens": {
+            "input_tokens": 141,
+            "output_tokens": 6,
+            "total_tokens": 147
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              0,
+              1
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "R"
+            ],
+            "step": 1,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 586.62,
+          "throttle_wait_ms": 5453.0,
+          "usage_tokens": {
+            "input_tokens": 143,
+            "output_tokens": 5,
+            "total_tokens": 148
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              1,
+              1
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D",
+              "L"
+            ],
+            "step": 2,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\": \"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 1188.35,
+          "throttle_wait_ms": 5422.0,
+          "usage_tokens": {
+            "input_tokens": 143,
+            "output_tokens": 6,
+            "total_tokens": 149
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              1,
+              2
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "R"
+            ],
+            "step": 3,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 522.27,
+          "throttle_wait_ms": 4813.0,
+          "usage_tokens": {
+            "input_tokens": 145,
+            "output_tokens": 5,
+            "total_tokens": 150
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              2,
+              2
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "D",
+              "L",
+              "R"
+            ],
+            "step": 4,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"D\"}",
+          "proposed_action": "D",
+          "latency_ms": 464.38,
+          "throttle_wait_ms": 5485.0,
+          "usage_tokens": {
+            "input_tokens": 145,
+            "output_tokens": 5,
+            "total_tokens": 150
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              2,
+              3
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "L",
+              "R"
+            ],
+            "step": 5,
+            "max_steps": 24
+          },
+          "model_response": "{\"action\":\"R\"}",
+          "proposed_action": "R",
+          "latency_ms": 605.01,
+          "throttle_wait_ms": 5532.0,
+          "usage_tokens": {
+            "input_tokens": 147,
+            "output_tokens": 5,
+            "total_tokens": 152
+          }
+        },
+        {
+          "observation": {
+            "position": [
+              3,
+              3
+            ],
+            "goal": [
+              6,
+              6
+            ],
+            "width": 7,
+            "height": 7,
+            "walls": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "legal_actions": [
+              "U",
+              "D",
+              "L"
+            ],
+            "step": 6,
+            "max_steps": 24
+          },
+          "request_error": "ProviderHTTPError: HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; stopped without retry",
+          "latency_ms": 441.31,
+          "throttle_wait_ms": 5391.0
+        }
+      ],
+      "format_valid": true,
+      "generated": true,
+      "api_requests": 7,
+      "latency_ms": [
+        538.21,
+        586.62,
+        1188.35,
+        522.27,
+        464.38,
+        605.01,
+        441.31
+      ],
+      "execution_error": "ProviderHTTPError: HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; stopped without retry",
+      "verdict": "FAIL",
+      "passed": false,
+      "reward": 0.0,
+      "rejection_reason": "goal_not_reached",
+      "steps": 6
+    }
+  ],
+  "errors": [
+    {
+      "task_id": "grid-0001",
+      "task_seed": 1,
+      "rollout_seed": 65536,
+      "error": "ProviderHTTPError: HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; stopped without retry",
+      "api_requests": 7,
+      "latency_ms": 441.31
+    }
+  ],
+  "metrics": {
+    "planned": 8,
+    "worst_case_requests": 192,
+    "generated": 1,
+    "valid": 1,
+    "accepted": 0,
+    "rejected": 1,
+    "runtime_errors": 1,
+    "api_requests": 7,
+    "max_requests": 108,
+    "global_api_requests": 7,
+    "global_request_cap": 108,
+    "min_interval_seconds": 6,
+    "mean_latency_ms": 620.88,
+    "median_latency_ms": 538.21,
+    "max_latency_ms": 1188.35,
+    "input_tokens": 864,
+    "output_tokens": 32,
+    "max_input_tokens_per_60s": 864,
+    "pass_rate": 0.0,
+    "rejection_reasons": {
+      "goal_not_reached": 1
+    }
+  }
+}
